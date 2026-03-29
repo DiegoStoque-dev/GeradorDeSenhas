@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Gerador de Senhas c++</title>
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+    
+    <aside class="painel-lateral">
+        <h2>Histórico</h2>
+        <div id="lista-historico">
+            </div>
+    </aside>
+
+    <main class="conteudo-principal">
+        <div class="container">
+            <h1>Gerador de Senhas C++</h1>
+            <div id="campo-senha" class="senha-box">********</div>
+            
+            <div class="controles">
+                <label>
+                    Tamanho da Senha: 
+                    <input type="number" id="input-tamanho" value="16" min="4" max="100">
+                </label>
+                <label>
+                    Incluir Símbolos (!@#$):
+                    <input type="checkbox" id="input-simbolos" checked> 
+                </label>
+            </div>
+            
+            <button class="botao" onclick="pedirSenha()">Gerar Nova Senha</button>
+        </div>
+    </main>
+
+    <script src="webui.js"></script> 
+    <script>
+        // Função para adicionar uma senha visualmente na lista
+        function adicionarNoPainel(senha) {
+            if (!senha.trim()) return; // Ignora se for vazio
+            let lista = document.getElementById('lista-historico');
+            let item = document.createElement('div');
+            item.className = 'item-historico';
+            item.innerText = senha;
+            lista.prepend(item); // prepend coloca a senha mais nova no TOPO da lista
+        }
+
+        // NOVA VERSÃO: Espera a página carregar e dá 250ms de "respiro" pro C++ conectar
+        window.addEventListener('load', () => {
+            setTimeout(async () => {
+                let historicoTxt = await webui.call('carregar_historico_cpp');
+                if (historicoTxt) {
+                    let senhas = historicoTxt.split('\n');
+                    senhas.forEach(s => adicionarNoPainel(s));
+                }
+            }, 250);
+        });
+
+        // O botão de gerar senha
+        async function pedirSenha() {
+            let tamanhoDesejado = document.getElementById('input-tamanho').value;
+            let querSimbolos = document.getElementById('input-simbolos').checked;
+            
+            let senhaManoCplusplus = await webui.call('gerar_senha_cpp', tamanhoDesejado, querSimbolos);
+            
+            let campo = document.getElementById('campo-senha');
+            campo.innerText = senhaManoCplusplus;
+            campo.style.color = "#3fb950";
+            
+            // Adiciona a senha recém-criada no painel na mesma hora!
+            adicionarNoPainel(senhaManoCplusplus);
+        }
+    </script>
+</body>
+</html>

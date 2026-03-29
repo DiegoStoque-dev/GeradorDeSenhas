@@ -1,0 +1,31 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "Compilar Meu App WebUI",
+            "command": "/usr/bin/g++",
+            "args": [
+                "-g",
+                "${file}",
+                "-I",
+                "${workspaceFolder}/webui_lib/webui-linux-gcc-x64/include",
+                "${workspaceFolder}/webui_lib/webui-linux-gcc-x64/libwebui-2-static.a",
+                "-lpthread",
+                "-o",
+                "${workspaceFolder}/MeuApp"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Tarefa configurada para compilar C++ com WebUI"
+        }
+    ]
+}
